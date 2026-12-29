@@ -15,19 +15,19 @@ export function MobileNav({ children }: { children: React.ReactNode }) {
         setMounted(true);
     }, []);
 
-    // Close on route change
     useEffect(() => {
         setIsOpen(false);
     }, [pathname]);
 
-    // Prevent body scroll when open
     useEffect(() => {
         if (isOpen) {
-            document.body.style.overflow = 'hidden';
+            document.body.style.overflow = "hidden";
         } else {
-            document.body.style.overflow = 'unset';
+            document.body.style.overflow = "unset";
         }
-        return () => { document.body.style.overflow = 'unset'; };
+        return () => {
+            document.body.style.overflow = "unset";
+        };
     }, [isOpen]);
 
     const drawerContent = (
@@ -37,23 +37,21 @@ export function MobileNav({ children }: { children: React.ReactNode }) {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.3, ease: "easeInOut" }}
-                    className="fixed inset-0 z-[100] md:hidden bg-background/95 backdrop-blur-3xl flex flex-col"
+                    transition={{ duration: 0.25, ease: "easeInOut" }}
+                    className="fixed inset-0 z-[100] md:hidden bg-[#fbf8f3]/95 backdrop-blur-xl flex flex-col"
                 >
-                    {/* Header bar inside menu */}
-                    <div className="flex items-center justify-end h-20 px-6 border-b border-white/[0.05]">
-                        <button 
+                    <div className="flex items-center justify-end h-16 px-6 border-b border-[#e8e2dc]">
+                        <button
                             onClick={() => setIsOpen(false)}
-                            className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors hover:bg-white/[0.08]"
+                            className="w-10 h-10 rounded-full bg-white border border-[#e8e2dc] flex items-center justify-center text-[#171622] hover:bg-[#f0edff] transition-colors"
+                            aria-label="Close navigation"
                         >
                             <X className="w-5 h-5" />
                         </button>
                     </div>
-                    
-                    {/* Menu Content container with custom scrollbar styling */}
-                    <div className="flex-1 overflow-y-auto w-full px-6 py-8 mobile-nav-content">
-                        {/* We use a wrapper to stagger children if needed, but since children are passed as a server/client component prop (the sidebar), we rely on it rendering properly. */}
-                        <div className="max-w-md mx-auto w-full pb-12">
+
+                    <div className="flex-1 overflow-y-auto w-full px-4 py-4">
+                        <div className="max-w-md mx-auto w-full pb-12 rounded-2xl overflow-hidden border border-[#e8e2dc] bg-white">
                             {children}
                         </div>
                     </div>
@@ -64,14 +62,16 @@ export function MobileNav({ children }: { children: React.ReactNode }) {
 
     return (
         <>
-            <button 
+            <button
                 onClick={() => setIsOpen(true)}
-                className="w-10 h-10 rounded-full border border-white/10 bg-white/[0.02] flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors md:hidden"
+                className="w-10 h-10 rounded-xl border border-[#e8e2dc] bg-white flex items-center justify-center text-[#171622] hover:bg-[#f0edff] transition-colors md:hidden"
                 aria-label="Open menu"
             >
                 <Menu className="w-5 h-5" />
             </button>
-            {mounted && typeof document !== "undefined" ? createPortal(drawerContent, document.body) : null}
+            {mounted && typeof document !== "undefined"
+                ? createPortal(drawerContent, document.body)
+                : null}
         </>
     );
 }

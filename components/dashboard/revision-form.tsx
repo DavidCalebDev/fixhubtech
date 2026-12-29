@@ -9,7 +9,11 @@ export function RevisionForm({ projects }: { projects: { id: string; name: strin
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     if (projects.length === 0) {
-        return <div className="text-muted-foreground p-4 bg-white/5 rounded-lg border border-white/10">You must have an active project to request a revision.</div>;
+        return (
+            <div className="text-[#706e7a] p-4 bg-[#fbf8f3] rounded-xl border border-[#e8e2dc] text-sm">
+                You must have an active project to request a revision.
+            </div>
+        );
     }
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -30,24 +34,41 @@ export function RevisionForm({ projects }: { projects: { id: string; name: strin
     };
 
     return (
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-                <label className="block text-sm font-medium mb-2 text-foreground/90">Select Project</label>
-                <select required name="projectId" className="w-full bg-black/40 border border-white/10 rounded-lg p-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-rose-500/50">
-                    {projects.map(p => (
-                        <option key={p.id} value={p.id} className="bg-[#0a0a0e]">{p.name}</option>
+                <label className="block text-[13px] font-bold mb-1.5 text-[#171622]">
+                    Select Project
+                </label>
+                <select required name="projectId" className="input-premium">
+                    {projects.map((p) => (
+                        <option key={p.id} value={p.id}>
+                            {p.name}
+                        </option>
                     ))}
                 </select>
             </div>
 
             <div>
-                <label className="block text-sm font-medium mb-2 text-foreground/90">What needs to be revised?</label>
-                <textarea required name="description" rows={6} placeholder="Describe exactly what needs changing (e.g. 'Please change the hero image on the home page to the new one I uploaded...')" className="w-full bg-black/40 border border-white/10 rounded-lg p-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-rose-500/50 resize-none"></textarea>
+                <label className="block text-[13px] font-bold mb-1.5 text-[#171622]">
+                    What needs to be revised?
+                </label>
+                <textarea
+                    required
+                    name="description"
+                    rows={6}
+                    placeholder="Describe exactly what needs changing (e.g. 'Please change the hero image on the home page to the new one I uploaded...')"
+                    className="input-premium resize-y"
+                ></textarea>
             </div>
 
-            <div className="flex justify-end pt-4">
-                <button type="submit" disabled={isSubmitting} className="inline-flex items-center gap-2 px-5 py-2.5 bg-rose-500 hover:bg-rose-600 disabled:opacity-50 text-white font-medium rounded-lg text-sm transition-colors shadow-lg shadow-rose-500/20">
-                    <Save className="w-4 h-4" /> {isSubmitting ? "Submitting..." : "Submit Revision"}
+            <div className="flex justify-end pt-2">
+                <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="btn-primary !py-3 !px-6 !text-sm !shadow-none"
+                >
+                    <Save className="w-4 h-4" />
+                    <span>{isSubmitting ? "Submitting..." : "Submit Revision"}</span>
                 </button>
             </div>
         </form>

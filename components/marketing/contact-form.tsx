@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
 
@@ -45,12 +44,16 @@ export function ContactForm() {
 
     if (status === "success") {
         return (
-            <div className="card-elevated p-12 flex flex-col items-center text-center">
-                <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-6">
-                    <CheckCircle2 className="w-8 h-8 text-emerald-400" />
+            <div className="bg-white border border-[#e1dcf2] rounded-[26px] p-12 flex flex-col items-center text-center shadow-[0_18px_45px_rgba(59,50,114,0.05)]">
+                <div className="w-16 h-16 rounded-full bg-[#d9f3e8] flex items-center justify-center mb-6">
+                    <CheckCircle2 className="w-8 h-8 text-[#249a77]" />
                 </div>
-                <h2 className="font-display text-2xl font-bold text-foreground mb-4">Message Sent!</h2>
-                <p className="text-muted-foreground mb-8">Thanks for reaching out. We'll get back to you within 24 hours.</p>
+                <h2 className="font-display text-2xl font-bold text-[#171622] mb-3">
+                    Message Sent!
+                </h2>
+                <p className="text-[#706e7a] mb-8">
+                    Thanks for reaching out. We&apos;ll get back to you within 24 hours.
+                </p>
                 <button onClick={() => setStatus("idle")} className="btn-secondary">
                     Send another message
                 </button>
@@ -59,19 +62,19 @@ export function ContactForm() {
     }
 
     return (
-        <div className="card-elevated p-8 sm:p-10">
-            <h2 className="font-display text-xl font-semibold text-foreground mb-6">
+        <div className="bg-white border border-[#e1dcf2] rounded-[26px] p-7 sm:p-9 shadow-[0_18px_45px_rgba(59,50,114,0.05)]">
+            <h2 className="font-display text-xl font-bold text-[#171622] mb-6">
                 Send us a message
             </h2>
             {status === "error" && (
-                <div className="mb-6 p-4 border border-destructive/50 bg-destructive/10 text-destructive rounded-lg text-sm">
+                <div className="mb-6 p-4 border border-rose-200 bg-rose-50 text-rose-700 rounded-xl text-sm">
                     {errorMsg}
                 </div>
             )}
-            <form onSubmit={handleSubmit} className="space-y-5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label className="block text-sm font-medium text-foreground mb-2">
+                        <label className="block text-[13px] font-bold text-[#171622] mb-1.5">
                             Full Name *
                         </label>
                         <input
@@ -83,7 +86,7 @@ export function ContactForm() {
                         />
                     </div>
                     <div>
-                        <label className="block text-sm font-medium text-foreground mb-2">
+                        <label className="block text-[13px] font-bold text-[#171622] mb-1.5">
                             Email *
                         </label>
                         <input
@@ -95,20 +98,20 @@ export function ContactForm() {
                         />
                     </div>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label className="block text-sm font-medium text-foreground mb-2">
+                        <label className="block text-[13px] font-bold text-[#171622] mb-1.5">
                             Phone
                         </label>
                         <input
                             type="tel"
                             name="phone"
                             className="input-premium"
-                            placeholder="+1 (555) 000-0000"
+                            placeholder="+234 900 000 0000"
                         />
                     </div>
                     <div>
-                        <label className="block text-sm font-medium text-foreground mb-2">
+                        <label className="block text-[13px] font-bold text-[#171622] mb-1.5">
                             Subject
                         </label>
                         <input
@@ -120,21 +123,30 @@ export function ContactForm() {
                     </div>
                 </div>
                 <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">
+                    <label className="block text-[13px] font-bold text-[#171622] mb-1.5">
                         Message *
                     </label>
                     <textarea
                         name="message"
-                        className="input-premium min-h-[160px] resize-none"
+                        className="input-premium min-h-[150px] resize-y"
                         placeholder="Tell us about your project, your goals, or anything you need help with..."
                         required
                     ></textarea>
                 </div>
-                <button type="submit" className="btn-primary w-full" disabled={status === "loading"}>
+                <button
+                    type="submit"
+                    className="btn-primary w-full !shadow-none"
+                    disabled={status === "loading"}
+                >
                     {status === "loading" ? (
-                        <><Loader2 className="w-4 h-4 animate-spin" /> Sending...</>
+                        <>
+                            <Loader2 className="w-4 h-4 animate-spin" /> Sending...
+                        </>
                     ) : (
-                        <span>Send Message</span>
+                        <>
+                            <span>Send Message</span>
+                            <span>↗</span>
+                        </>
                     )}
                 </button>
             </form>

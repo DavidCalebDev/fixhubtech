@@ -47,14 +47,18 @@ export default function AuditPage() {
 
     if (status === "success") {
         return (
-            <div className="pt-32 pb-24">
+            <div className="pt-20 pb-24 bg-[#f0edff]/60">
                 <div className="section-container max-w-2xl text-center">
-                    <div className="card-elevated p-12 flex flex-col items-center">
-                        <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-6">
-                            <CheckCircle2 className="w-8 h-8 text-emerald-400" />
+                    <div className="bg-white border border-[#e1dcf2] rounded-[28px] p-12 flex flex-col items-center shadow-[0_18px_45px_rgba(59,50,114,0.05)]">
+                        <div className="w-16 h-16 rounded-full bg-[#d9f3e8] flex items-center justify-center mb-6">
+                            <CheckCircle2 className="w-8 h-8 text-[#249a77]" />
                         </div>
-                        <h1 className="font-display text-3xl font-bold text-foreground mb-4">Audit Request Received!</h1>
-                        <p className="text-muted-foreground mb-8">We&apos;ll review your site and email you a summary within 48 hours. No strings attached.</p>
+                        <h1 className="display-heading text-3xl font-bold text-[#171622] mb-4">
+                            Audit Request Received!
+                        </h1>
+                        <p className="text-[#706e7a] mb-8">
+                            We&apos;ll review your site and email you a summary within 48 hours. No strings attached.
+                        </p>
                         <Link href="/" className="btn-primary">
                             <span>Back to Home</span>
                         </Link>
@@ -65,15 +69,15 @@ export default function AuditPage() {
     }
 
     return (
-        <div className="pt-32 pb-24">
+        <div className="pt-16 pb-24 bg-[#f0edff]/60">
             <div className="section-container max-w-3xl">
                 <SectionReveal>
                     <div className="text-center mb-12">
-                        <span className="badge-primary mb-4 inline-flex">Free Audit</span>
-                        <h1 className="font-display text-4xl sm:text-5xl font-bold text-gradient mb-6">
+                        <div className="eyebrow justify-center mb-3">Free Website Audit</div>
+                        <h1 className="display-heading font-bold text-[clamp(36px,5vw,60px)] text-[#171622] mb-4">
                             Get a Free Website Audit
                         </h1>
-                        <p className="text-lg text-muted-foreground max-w-xl mx-auto">
+                        <p className="text-[17px] text-[#706e7a] max-w-xl mx-auto">
                             Not sure what your website needs? Let us take a look and give you
                             clear, actionable recommendations — completely free.
                         </p>
@@ -81,27 +85,27 @@ export default function AuditPage() {
                 </SectionReveal>
 
                 <SectionReveal delay={0.1}>
-                    <div className="card-elevated p-8 sm:p-10">
+                    <div className="bg-white border border-[#e1dcf2] rounded-[28px] p-7 sm:p-10 shadow-[0_18px_45px_rgba(59,50,114,0.05)]">
                         {status === "error" && (
-                            <div className="mb-6 p-4 border border-destructive/50 bg-destructive/10 text-destructive rounded-lg text-sm">
+                            <div className="mb-6 p-4 border border-rose-200 bg-rose-50 text-rose-700 rounded-xl text-sm">
                                 {errorMsg}
                             </div>
                         )}
-                        <form onSubmit={handleSubmit} className="space-y-6">
+                        <form onSubmit={handleSubmit} className="space-y-5">
                             <div>
-                                <label className="block text-sm font-medium text-foreground mb-2">
+                                <label className="block text-[13px] font-bold text-[#171622] mb-1.5">
                                     Business Name *
                                 </label>
                                 <input type="text" name="businessName" className="input-premium" placeholder="Your business name" required />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-foreground mb-2">
+                                <label className="block text-[13px] font-bold text-[#171622] mb-1.5">
                                     Website URL *
                                 </label>
                                 <input type="url" name="websiteUrl" className="input-premium" placeholder="https://yourwebsite.com" required />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-foreground mb-2">
+                                <label className="block text-[13px] font-bold text-[#171622] mb-1.5">
                                     Industry
                                 </label>
                                 <select name="industry" className="input-premium">
@@ -117,43 +121,49 @@ export default function AuditPage() {
                                 </select>
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-foreground mb-2">
+                                <label className="block text-[13px] font-bold text-[#171622] mb-1.5">
                                     What&apos;s your main issue? *
                                 </label>
                                 <textarea
                                     name="mainIssue"
-                                    className="input-premium min-h-[120px] resize-none"
+                                    className="input-premium min-h-[120px] resize-y"
                                     placeholder="e.g., Low traffic, outdated design, not mobile-friendly, slow loading..."
                                     required
                                 ></textarea>
                             </div>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-sm font-medium text-foreground mb-2">
+                                    <label className="block text-[13px] font-bold text-[#171622] mb-1.5">
                                         Email *
                                     </label>
                                     <input type="email" name="email" className="input-premium" placeholder="you@company.com" required />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-foreground mb-2">
+                                    <label className="block text-[13px] font-bold text-[#171622] mb-1.5">
                                         WhatsApp
                                     </label>
-                                    <input type="tel" name="whatsapp" className="input-premium" placeholder="+1 (555) 000-0000" />
+                                    <input type="tel" name="whatsapp" className="input-premium" placeholder="+234 900 000 0000" />
                                 </div>
                             </div>
 
-                            <button type="submit" className="btn-primary w-full text-base py-4" disabled={status === "loading"}>
+                            <button
+                                type="submit"
+                                className="btn-primary w-full text-base py-4 !shadow-none"
+                                disabled={status === "loading"}
+                            >
                                 {status === "loading" ? (
-                                    <><Loader2 className="w-4 h-4 animate-spin" /> Submitting...</>
+                                    <>
+                                        <Loader2 className="w-4 h-4 animate-spin" /> Submitting...
+                                    </>
                                 ) : (
                                     <>
                                         <span>Request Free Audit</span>
-                                        <span>→</span>
+                                        <span>↗</span>
                                     </>
                                 )}
                             </button>
 
-                            <p className="text-xs text-muted-foreground text-center">
+                            <p className="text-xs text-[#706e7a] text-center">
                                 We&apos;ll review your site and email you a summary within 48 hours. No strings attached.
                             </p>
                         </form>

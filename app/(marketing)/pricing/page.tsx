@@ -15,6 +15,7 @@ const FALLBACK_PLANS = [
     {
         name: "Starter",
         price: "499",
+        currencySymbol: "$",
         period: "one-time",
         description: "Perfect for small businesses getting online for the first time.",
         features: [
@@ -33,6 +34,7 @@ const FALLBACK_PLANS = [
     {
         name: "Growth",
         price: "1,499",
+        currencySymbol: "$",
         period: "one-time",
         description: "For businesses ready to scale their online presence seriously.",
         features: [
@@ -53,6 +55,7 @@ const FALLBACK_PLANS = [
     {
         name: "Premium",
         price: "3,499",
+        currencySymbol: "$",
         period: "one-time",
         description: "Full-scale digital solution for serious brands and growing businesses.",
         features: [
@@ -86,8 +89,15 @@ export default async function PricingPage() {
     let dbPackages: any[] = [];
     let dbContent: any[] = [];
     try {
-        dbPackages = await db.select().from(packages).where(eq(packages.isActive, true)).orderBy(asc(packages.sortOrder));
-        dbContent = await db.select().from(contentSections).where(and(eq(contentSections.page, "pricing"), eq(contentSections.isActive, true)));
+        dbPackages = await db
+            .select()
+            .from(packages)
+            .where(eq(packages.isActive, true))
+            .orderBy(asc(packages.sortOrder));
+        dbContent = await db
+            .select()
+            .from(contentSections)
+            .where(and(eq(contentSections.page, "pricing"), eq(contentSections.isActive, true)));
     } catch (e) {
         console.error(e);
     }
@@ -105,93 +115,103 @@ export default async function PricingPage() {
     };
 
     const header = getContent("header", {
-        title: "Simple, Transparent Pricing",
-        body: "No hidden fees. No long contracts. Choose a package and we'll build something great."
+        title: "The right fit for your next move.",
+        body: "No hidden fees. No long contracts. Choose a package and we'll build something great.",
     });
 
     const customPlan = getContent("custom_plan", {
         title: "Need Something Custom?",
         body: "Enterprise builds, multi-platform projects, and complex systems. Let's design a plan that fits.",
-        ctaText: "Request Custom Quote"
+        ctaText: "Request Custom Quote",
     });
 
-    const displayPlans = dbPackages.length > 0 ? dbPackages.map((p: any) => ({
-        name: p.name,
-        price: Number(p.price).toLocaleString(),
-        period: p.isStartingFrom ? "starting at" : "one-time",
-        description: p.description || "",
-        features: p.deliverables || [],
-        notIncluded: [],
-        cta: "Get Started",
-        highlighted: p.isPopular || false,
-    })) : FALLBACK_PLANS;
+    const displayPlans =
+        dbPackages.length > 0
+            ? dbPackages.map((p: any) => ({
+                  name: p.name,
+                  price: Number(p.price).toLocaleString(),
+                  currencySymbol: p.currency === "NGN" ? "₦" : "$",
+                  period: p.isStartingFrom ? "starting at" : "one-time",
+                  description: p.description || "",
+                  features: p.deliverables || [],
+                  notIncluded: [],
+                  cta: "Get Started",
+                  highlighted: p.isPopular || false,
+              }))
+            : FALLBACK_PLANS;
 
     return (
-        <div className="pt-32 pb-24">
+        <div className="pt-16 pb-24">
             <div className="section-container">
-                {/* Header */}
                 <SectionReveal>
-                    <div className="text-center mb-16">
-                        <span className="badge-primary mb-4 inline-flex">Pricing</span>
-                        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-gradient mb-6">
+                    <div className="max-w-3xl mb-14">
+                        <div className="eyebrow mb-4">Straightforward packages</div>
+                        <h1 className="display-heading font-bold text-[clamp(40px,5.5vw,68px)] text-[#171622] mb-5">
                             {header.title}
                         </h1>
-                        <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                        <p className="text-[17px] text-[#706e7a] max-w-2xl leading-relaxed">
                             {header.body}
                         </p>
                     </div>
                 </SectionReveal>
 
                 {/* Plans */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-20">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-20 items-stretch">
                     {displayPlans.map((plan, idx) => (
-                        <SectionReveal key={idx} delay={idx * 0.1}>
+                        <SectionReveal key={idx} delay={idx * 0.08}>
                             <div
-                                className={`relative card-elevated p-8 h-full flex flex-col ${plan.highlighted
-                                        ? "border-indigo-500/40 bg-gradient-to-b from-indigo-500/[0.08] to-transparent glow-indigo"
-                                        : ""
-                                    }`}
+                                className={`relative rounded-[26px] p-7 h-full flex flex-col ${
+                                    plan.highlighted
+                                        ? "bg-[#e9e7ff] border-2 border-[#4857f5] lg:-translate-y-2"
+                                        : "bg-white border border-[#e8e2dc]"
+                                }`}
                             >
                                 {plan.highlighted && (
-                                    <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                                        <span className="badge-primary !text-xs">Most Popular</span>
-                                    </div>
+                                    <span className="absolute right-4 top-4 bg-[#ffdf69] text-[#171622] px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-[0.08em]">
+                                        Most Popular
+                                    </span>
                                 )}
-                                <h3 className="font-display text-xl font-semibold text-foreground mb-2">
+                                <div className="eyebrow">0{idx + 1} · Package</div>
+                                <h2 className="font-display text-[24px] font-bold text-[#171622] my-2">
                                     {plan.name}
-                                </h3>
-                                <div className="mb-4">
-                                    <span className="text-sm text-muted-foreground">From </span>
-                                    <span className="font-display text-5xl font-bold text-foreground">
-                                        ${plan.price}
+                                </h2>
+                                <div className="my-3">
+                                    <span className="text-xs font-semibold text-[#706e7a] mr-1">
+                                        {plan.period === "starting at" ? "From" : ""}
+                                    </span>
+                                    <span className="font-display text-[40px] font-bold tracking-[-0.05em] text-[#171622]">
+                                        {plan.currencySymbol}
+                                        {plan.price}
                                     </span>
                                 </div>
-                                <p className="text-sm text-muted-foreground mb-8 leading-relaxed">
+                                <p className="text-sm text-[#706e7a] mb-6 leading-relaxed min-h-[42px]">
                                     {plan.description}
                                 </p>
 
                                 <div className="flex-1">
-                                    <p className="text-xs font-semibold text-foreground uppercase tracking-wider mb-3">
+                                    <p className="text-[11px] font-bold text-[#171622] uppercase tracking-[0.12em] mb-2">
                                         What&apos;s included
                                     </p>
-                                    <ul className="space-y-2.5 mb-6">
+                                    <ul className="mb-6">
                                         {(plan.features || []).map((feature: string, i: number) => (
-                                            <li key={i} className="flex items-center gap-2.5 text-sm text-muted-foreground">
-                                                <span className="w-4 h-4 rounded-full bg-emerald-500/15 flex items-center justify-center text-[10px] text-emerald-400 flex-shrink-0">
-                                                    ✓
-                                                </span>
-                                                {feature}
+                                            <li
+                                                key={i}
+                                                className="py-2.5 border-t border-[#e8e2dc] flex items-start gap-2.5 text-sm text-[#171622]"
+                                            >
+                                                <span className="text-[#249a77] font-bold">✓</span>
+                                                <span>{feature}</span>
                                             </li>
                                         ))}
                                     </ul>
                                     {plan.notIncluded.length > 0 && (
-                                        <ul className="space-y-2 mb-6">
+                                        <ul className="mb-6">
                                             {(plan.notIncluded || []).map((item: string, i: number) => (
-                                                <li key={i} className="flex items-center gap-2.5 text-sm text-muted-foreground/50">
-                                                    <span className="w-4 h-4 rounded-full bg-secondary flex items-center justify-center text-[10px] text-muted-foreground flex-shrink-0">
-                                                        ✕
-                                                    </span>
-                                                    {item}
+                                                <li
+                                                    key={i}
+                                                    className="py-2 flex items-center gap-2.5 text-sm text-[#706e7a]/70"
+                                                >
+                                                    <span>✕</span>
+                                                    <span>{item}</span>
                                                 </li>
                                             ))}
                                         </ul>
@@ -200,9 +220,12 @@ export default async function PricingPage() {
 
                                 <Link
                                     href="/quote"
-                                    className={`w-full mt-4 ${plan.highlighted ? "btn-primary" : "btn-secondary"}`}
+                                    className={`w-full mt-2 !shadow-none ${
+                                        plan.highlighted ? "btn-primary" : "btn-dark"
+                                    }`}
                                 >
                                     <span>{plan.cta}</span>
+                                    <span>↗</span>
                                 </Link>
                             </div>
                         </SectionReveal>
@@ -211,15 +234,17 @@ export default async function PricingPage() {
 
                 {/* Custom plan */}
                 <SectionReveal>
-                    <div className="card-elevated p-10 text-center max-w-3xl mx-auto mb-20">
-                        <h2 className="font-display text-2xl font-bold text-foreground mb-3">
+                    <div className="bg-[#1c1a2a] text-white rounded-[30px] p-10 sm:p-12 text-center max-w-4xl mx-auto mb-20">
+                        <div className="eyebrow !text-[#ffdf69] justify-center mb-3">
+                            Tailored Scope
+                        </div>
+                        <h2 className="display-heading text-3xl font-bold text-white mb-3">
                             {customPlan.title}
                         </h2>
-                        <p className="text-muted-foreground mb-6">
-                            {customPlan.body}
-                        </p>
-                        <Link href="/quote" className="btn-primary">
+                        <p className="text-[#c4c1d0] mb-7 max-w-xl mx-auto">{customPlan.body}</p>
+                        <Link href="/quote" className="btn-secondary">
                             <span>{customPlan.ctaText}</span>
+                            <span>↗</span>
                         </Link>
                     </div>
                 </SectionReveal>
@@ -227,17 +252,19 @@ export default async function PricingPage() {
                 {/* Add-ons */}
                 <SectionReveal>
                     <div className="max-w-3xl mx-auto">
-                        <h2 className="font-display text-2xl font-bold text-foreground mb-8 text-center">
+                        <h2 className="display-heading text-2xl sm:text-3xl font-bold text-[#171622] mb-7 text-center">
                             Optional Add-ons
                         </h2>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             {addOns.map((addon, idx) => (
                                 <div
                                     key={idx}
-                                    className="card-elevated p-5 flex items-center justify-between"
+                                    className="bg-white border border-[#e8e2dc] rounded-[20px] p-5 flex items-center justify-between"
                                 >
-                                    <span className="text-sm text-foreground">{addon.name}</span>
-                                    <span className="text-sm font-semibold text-indigo-400">
+                                    <span className="text-sm font-medium text-[#171622]">
+                                        {addon.name}
+                                    </span>
+                                    <span className="text-sm font-bold text-[#4857f5]">
                                         {addon.price}
                                     </span>
                                 </div>

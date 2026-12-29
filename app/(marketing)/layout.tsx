@@ -12,7 +12,7 @@ export default async function MarketingLayout({
     let logoUrl = "";
     try {
         const logoSetting = await db.query.siteSettings.findFirst({
-            where: eq(siteSettings.key, "brand_logo")
+            where: eq(siteSettings.key, "brand_logo"),
         });
         if (logoSetting?.value) {
             logoUrl = logoSetting.value;
@@ -22,10 +22,10 @@ export default async function MarketingLayout({
     }
 
     return (
-        <>
+        <div className="min-h-screen flex flex-col bg-[#fbf8f3] text-[#171622]">
             <Navbar logoUrl={logoUrl} />
-            <main className="min-h-screen">{children}</main>
+            <main className="flex-1">{children}</main>
             <Footer />
-        </>
+        </div>
     );
 }

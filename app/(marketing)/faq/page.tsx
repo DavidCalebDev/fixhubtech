@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SectionReveal } from "@/components/shared/motion";
 import { db } from "@/db";
 import { faqs } from "@/db/schema";
@@ -24,7 +25,7 @@ const FALLBACK_FAQ_CATEGORIES = [
             },
             {
                 q: "Where is FixHub located?",
-                a: "We work with clients globally. Our team operates remotely, which means we can serve businesses anywhere in the world.",
+                a: "We are based in Lagos and work with clients globally. Our team operates remotely, serving businesses anywhere in the world.",
             },
         ],
     },
@@ -94,52 +95,52 @@ export default async function FAQPage() {
             if (!grouped[cat]) grouped[cat] = [];
             grouped[cat].push({ q: f.question, a: f.answer });
         });
-        displayCategories = Object.keys(grouped).map(title => ({
+        displayCategories = Object.keys(grouped).map((title) => ({
             title,
             questions: grouped[title],
         }));
     }
 
     return (
-        <div className="pt-32 pb-24">
+        <div className="pt-16 pb-24">
             <div className="section-container max-w-4xl">
                 <SectionReveal>
-                    <div className="text-center mb-16">
-                        <span className="badge-primary mb-4 inline-flex">FAQ</span>
-                        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-gradient mb-6">
-                            Frequently Asked Questions
+                    <div className="mb-14">
+                        <div className="eyebrow mb-4">A few helpful answers</div>
+                        <h1 className="display-heading font-bold text-[clamp(40px,5.5vw,64px)] text-[#171622] mb-4">
+                            Before we get started.
                         </h1>
-                        <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                        <p className="text-[17px] text-[#706e7a] max-w-2xl">
                             Everything you need to know about working with FixHub Technology.
                         </p>
                     </div>
                 </SectionReveal>
 
-                <div className="space-y-12">
+                <div className="space-y-12 mb-16">
                     {displayCategories.map((category: any, catIdx: number) => (
-                        <SectionReveal key={catIdx} delay={catIdx * 0.1}>
-                            <div>
-                                <h2 className="font-display text-xl font-semibold text-foreground mb-6 flex items-center gap-3">
-                                    <div className="w-8 h-8 rounded-lg bg-indigo-500/15 flex items-center justify-center text-xs text-indigo-400 font-bold">
+                        <SectionReveal key={catIdx} delay={catIdx * 0.08}>
+                            <div className="bg-white border border-[#e8e2dc] rounded-[26px] p-6 sm:p-8">
+                                <h2 className="font-display text-xl font-bold text-[#171622] mb-4 flex items-center gap-3">
+                                    <span className="w-8 h-8 rounded-full bg-[#eeebff] text-[#4857f5] flex items-center justify-center text-xs font-bold">
                                         {catIdx + 1}
-                                    </div>
+                                    </span>
                                     {category.title}
                                 </h2>
-                                <div className="space-y-4">
+                                <div className="divide-y divide-[#e8e2dc] border-t border-[#e8e2dc]">
                                     {(category.questions || []).map((faq: any, qIdx: number) => (
-                                        <details
-                                            key={qIdx}
-                                            className="card-elevated group"
-                                        >
-                                            <summary className="cursor-pointer p-6 flex items-center justify-between text-sm font-medium text-foreground list-none">
-                                                {faq.q}
-                                                <span className="ml-4 text-muted-foreground group-open:rotate-45 transition-transform text-lg">
+                                        <details key={qIdx} className="py-5 group">
+                                            <summary className="cursor-pointer flex items-center justify-between gap-4 font-display text-[17px] font-semibold text-[#171622] list-none">
+                                                <span>{faq.q}</span>
+                                                <span className="text-2xl text-[#4857f5] font-normal group-open:hidden">
                                                     +
                                                 </span>
+                                                <span className="text-2xl text-[#4857f5] font-normal hidden group-open:inline">
+                                                    −
+                                                </span>
                                             </summary>
-                                            <div className="px-6 pb-6 text-sm text-muted-foreground leading-relaxed border-t border-border/30 pt-4">
+                                            <p className="mt-3 text-sm text-[#706e7a] leading-relaxed max-w-2xl">
                                                 {faq.a}
-                                            </div>
+                                            </p>
                                         </details>
                                     ))}
                                 </div>
@@ -147,6 +148,23 @@ export default async function FAQPage() {
                         </SectionReveal>
                     ))}
                 </div>
+
+                <SectionReveal>
+                    <div className="bg-[#f0edff] border border-[#e1dcf2] rounded-[26px] p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                        <div>
+                            <h3 className="font-display text-xl font-bold text-[#171622] mb-1">
+                                Still have a question?
+                            </h3>
+                            <p className="text-sm text-[#706e7a]">
+                                Send us a message and we&apos;ll talk it through.
+                            </p>
+                        </div>
+                        <Link href="/contact" className="btn-primary !shadow-none whitespace-nowrap">
+                            <span>Contact Us</span>
+                            <span>↗</span>
+                        </Link>
+                    </div>
+                </SectionReveal>
             </div>
         </div>
     );

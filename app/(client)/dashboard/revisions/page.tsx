@@ -3,7 +3,7 @@ import { db } from "@/db";
 import { users, clients, projectRevisions, projects } from "@/db/schema";
 import { eq, desc } from "drizzle-orm";
 import { FadeIn, SectionReveal } from "@/components/shared/motion";
-import { PenTool, ArrowRight, Plus } from "lucide-react";
+import { PenTool, Plus } from "lucide-react";
 import Link from "next/link";
 
 export default async function ClientRevisionsPage() {
@@ -16,7 +16,11 @@ export default async function ClientRevisionsPage() {
     try {
         const dbUser = await db.select().from(users).where(eq(users.clerkId, user.id)).limit(1);
         if (dbUser.length > 0) {
-            const clientProfile = await db.select().from(clients).where(eq(clients.userId, dbUser[0].id)).limit(1);
+            const clientProfile = await db
+                .select()
+                .from(clients)
+                .where(eq(clients.userId, dbUser[0].id))
+                .limit(1);
             if (clientProfile.length > 0) {
                 userRevisions = await db
                     .select({
@@ -24,7 +28,7 @@ export default async function ClientRevisionsPage() {
                         description: projectRevisions.description,
                         status: projectRevisions.status,
                         createdAt: projectRevisions.createdAt,
-                        projectName: projects.name
+                        projectName: projects.name,
                     })
                     .from(projectRevisions)
                     .leftJoin(projects, eq(projectRevisions.projectId, projects.id))
@@ -38,12 +42,19 @@ export default async function ClientRevisionsPage() {
     }
 
     const getStatusTheme = (status: string) => {
-        switch(status.toLowerCase()) {
-            case "submitted": return "text-blue-400 bg-blue-400/10 border-blue-400/20";
-            case "in progress": return "text-indigo-400 bg-indigo-500/10 border-indigo-500/20";
-            case "completed": return "text-emerald-400 bg-emerald-400/10 border-emerald-400/20";
-            case "rejected": return "text-rose-400 bg-rose-500/10 border-rose-500/20";
-            default: return "text-muted-foreground bg-white/5 border-white/10";
+        switch (status.toLowerCase()) {
+            case "submitted":
+                return "text-[#2855a8] bg-[#d9e8ff] border-[#bdd7ff]";
+            case "in progress":
+            case "in_progress":
+                return "text-[#4857f5] bg-[#eeebff] border-[#d6d4fa]";
+            case "completed":
+            case "delivered":
+                return "text-[#175e48] bg-[#d9f3e8] border-[#bcebdc]";
+            case "rejected":
+                return "text-[#9f1d3a] bg-[#ffe4ec] border-[#ffc8d8]";
+            default:
+                return "text-[#706e7a] bg-[#f4f1ed] border-[#e8e2dc]";
         }
     };
 
@@ -52,51 +63,81 @@ export default async function ClientRevisionsPage() {
             <FadeIn>
                 <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
                     <div>
-                        <h1 className="font-display text-3xl font-bold tracking-tight text-foreground mb-2 flex items-center gap-3">
-                            <PenTool className="w-8 h-8 text-rose-400" />
+                        <div className="eyebrow mb-2">Feedback</div>
+                        <h1 className="font-display text-3xl font-bold tracking-tight text-[#171622] mb-2 flex items-center gap-3">
+                            <span className="w-10 h-10 rounded-[14px] bg-[#ffe4ec] text-[#9f1d3a] flex items-center justify-center">
+                                <PenTool className="w-5 h-5" />
+                            </span>
                             Project Revisions
                         </h1>
-                        <p className="text-muted-foreground/80 text-lg">
+                        <p className="text-[#706e7a] text-base sm:text-lg">
                             Request changes and track revision history for your deliverables.
                         </p>
                     </div>
-                    <Link href="/dashboard/revisions/new" className="inline-flex items-center gap-2 px-4 py-2 bg-rose-500 hover:bg-rose-600 text-white font-medium rounded-lg text-sm transition-colors whitespace-nowrap">
+                    <Link
+                        href="/dashboard/revisions/new"
+                        className="btn-primary !py-2.5 !px-5 !text-sm !shadow-none whitespace-nowrap"
+                    >
                         <Plus className="w-4 h-4" /> <span>Request Revision</span>
                     </Link>
                 </div>
             </FadeIn>
 
             <SectionReveal delay={0.1}>
-                <div className="card-elevated bg-[#0a0a0e] overflow-x-auto">
+                <div className="bg-white border border-[#e8e2dc] rounded-[24px] overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                         <thead>
-                            <tr className="border-b border-white/[0.05] bg-white/[0.01]">
-                                <th className="px-6 py-4 text-[12px] font-semibold text-muted-foreground uppercase tracking-wider w-1/2">Request Description</th>
-                                <th className="px-6 py-4 text-[12px] font-semibold text-muted-foreground uppercase tracking-wider">Project</th>
-                                <th className="px-6 py-4 text-[12px] font-semibold text-muted-foreground uppercase tracking-wider">Status</th>
-                                <th className="px-6 py-4 text-[12px] font-semibold text-muted-foreground uppercase tracking-wider">Date Submitted</th>
+                            <tr className="border-b border-[#e8e2dc] bg-[#fbf8f3]">
+                                <th className="px-6 py-4 text-[11px] font-bold text-[#706e7a] uppercase tracking-wider w-1/2">
+                                    Request Description
+                                </th>
+                                <th className="px-6 py-4 text-[11px] font-bold text-[#706e7a] uppercase tracking-wider">
+                                    Project
+                                </th>
+                                <th className="px-6 py-4 text-[11px] font-bold text-[#706e7a] uppercase tracking-wider">
+                                    Status
+                                </th>
+                                <th className="px-6 py-4 text-[11px] font-bold text-[#706e7a] uppercase tracking-wider">
+                                    Date Submitted
+                                </th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-white/[0.05]">
-                            {userRevisions.length > 0 ? userRevisions.map((rev) => (
-                                <tr key={rev.id} className="hover:bg-white/[0.02] transition-colors group">
-                                    <td className="px-6 py-4">
-                                        <p className="text-[14px] text-foreground/90 leading-relaxed line-clamp-2">{rev.description}</p>
-                                    </td>
-                                    <td className="px-6 py-4 text-[14px] text-foreground/80">{rev.projectName}</td>
-                                    <td className="px-6 py-4">
-                                        <span className={`px-2.5 py-1 rounded-md text-[10px] uppercase font-bold tracking-wider border ${getStatusTheme(rev.status)}`}>
-                                            {rev.status}
-                                        </span>
-                                    </td>
-                                    <td className="px-6 py-4 text-[13px] text-muted-foreground">
-                                        {new Date(rev.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
-                                    </td>
-                                </tr>
-                            )) : (
+                        <tbody className="divide-y divide-[#e8e2dc]">
+                            {userRevisions.length > 0 ? (
+                                userRevisions.map((rev) => (
+                                    <tr key={rev.id} className="hover:bg-[#fbf8f3] transition-colors">
+                                        <td className="px-6 py-4">
+                                            <p className="text-[14px] text-[#171622] leading-relaxed line-clamp-2">
+                                                {rev.description}
+                                            </p>
+                                        </td>
+                                        <td className="px-6 py-4 text-[14px] font-medium text-[#171622]">
+                                            {rev.projectName}
+                                        </td>
+                                        <td className="px-6 py-4">
+                                            <span
+                                                className={`px-2.5 py-1 rounded-full text-[10px] uppercase font-bold tracking-wider border ${getStatusTheme(
+                                                    rev.status
+                                                )}`}
+                                            >
+                                                {rev.status}
+                                            </span>
+                                        </td>
+                                        <td className="px-6 py-4 text-[13px] text-[#706e7a]">
+                                            {new Date(rev.createdAt).toLocaleDateString("en-US", {
+                                                month: "short",
+                                                day: "numeric",
+                                                year: "numeric",
+                                            })}
+                                        </td>
+                                    </tr>
+                                ))
+                            ) : (
                                 <tr>
-                                    <td colSpan={4} className="px-6 py-12 text-center text-muted-foreground">
-                                        {dbError ? "Unable to load revisions." : "You haven't requested any revisions yet."}
+                                    <td colSpan={4} className="px-6 py-12 text-center text-[#706e7a] text-sm">
+                                        {dbError
+                                            ? "Unable to load revisions."
+                                            : "You haven't requested any revisions yet."}
                                     </td>
                                 </tr>
                             )}

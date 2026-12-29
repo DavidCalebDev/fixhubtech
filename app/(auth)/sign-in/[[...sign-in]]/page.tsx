@@ -1,5 +1,7 @@
 import { SignIn } from "@clerk/nextjs";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { MemojiAvatar } from "@/components/shared/memoji";
 
 export const metadata: Metadata = {
     title: "Sign In",
@@ -8,42 +10,48 @@ export const metadata: Metadata = {
 
 export default function SignInPage() {
     return (
-        <div className="min-h-screen flex items-center justify-center bg-background relative overflow-hidden">
-            {/* Ambient glow */}
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(99,102,241,0.08),transparent_50%)]" />
+        <div className="min-h-screen flex items-center justify-center bg-[#fbf8f3] relative overflow-hidden py-16 px-4">
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(72,87,245,0.08),transparent_55%)] pointer-events-none" />
 
-            <div className="relative z-10 w-full max-w-md mx-auto px-4 py-20">
-                {/* Brand header */}
-                <div className="text-center mb-8">
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center font-display font-bold text-white text-xl mx-auto mb-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
-                        F
+            <div className="relative z-10 w-full max-w-md mx-auto">
+                <div className="text-center mb-7">
+                    <Link
+                        href="/"
+                        className="inline-block font-display font-bold text-[28px] tracking-[-0.07em] text-[#171622] mb-5"
+                    >
+                        FixHub<b className="text-[#4857f5]">.</b>
+                    </Link>
+                    <div className="w-20 h-20 rounded-full bg-[#e9e5ff] border border-[#d6d4fa] flex items-center justify-center mx-auto mb-4 overflow-hidden">
+                        <MemojiAvatar variant="josh" className="w-16 h-16" />
                     </div>
-                    <h1 className="font-display text-2xl font-bold text-foreground tracking-tight mb-2">
+                    <h1 className="font-display text-3xl font-bold text-[#171622] tracking-tight mb-1.5">
                         Welcome Back
                     </h1>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-[#706e7a]">
                         Sign in to access your FixHub dashboard.
                     </p>
                 </div>
 
-                {/* Clerk SignIn Component */}
-                <div className="flex justify-center mt-6">
+                <div className="flex justify-center">
                     <SignIn
                         routing="path"
                         path="/sign-in"
                         appearance={{
                             elements: {
-                                card: "bg-[#0a0a0e] border border-white/[0.05] shadow-2xl",
-                                headerTitle: "text-foreground font-display",
-                                headerSubtitle: "text-muted-foreground",
-                                formButtonPrimary: "bg-indigo-600 hover:bg-indigo-700 text-sm normal-case",
-                                formFieldInput: "bg-white/[0.03] border-white/10 text-foreground",
-                                formFieldLabel: "text-muted-foreground",
-                                footerActionLink: "text-indigo-400 hover:text-indigo-300",
-                                socialButtonsBlockButton: "border-white/10 hover:bg-white/[0.02]",
-                                dividerLine: "bg-white/10",
-                                dividerText: "text-muted-foreground/50",
-                            }
+                                card: "bg-white border border-[#e8e2dc] shadow-[0_18px_45px_rgba(59,50,114,0.06)] rounded-[24px]",
+                                headerTitle: "text-[#171622] font-display",
+                                headerSubtitle: "text-[#706e7a]",
+                                formButtonPrimary:
+                                    "bg-[#4857f5] hover:bg-[#3b4ae8] text-sm font-bold rounded-full normal-case",
+                                formFieldInput:
+                                    "bg-[#fbf8f3] border-[#e5e1eb] text-[#171622] rounded-xl",
+                                formFieldLabel: "text-[#171622] font-semibold",
+                                footerActionLink: "text-[#4857f5] hover:text-[#3b4ae8] font-semibold",
+                                socialButtonsBlockButton:
+                                    "border-[#e8e2dc] hover:bg-[#fbf8f3] text-[#171622] rounded-xl",
+                                dividerLine: "bg-[#e8e2dc]",
+                                dividerText: "text-[#706e7a]",
+                            },
                         }}
                     />
                 </div>

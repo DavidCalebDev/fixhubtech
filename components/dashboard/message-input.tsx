@@ -9,7 +9,11 @@ export function MessageInput({ projects }: { projects: { id: string; name: strin
     const [isSending, setIsSending] = useState(false);
 
     if (projects.length === 0) {
-        return <div className="text-muted-foreground text-sm">No active projects to message about.</div>;
+        return (
+            <div className="text-[#706e7a] text-sm">
+                No active projects to message about.
+            </div>
+        );
     }
 
     const handleSend = async () => {
@@ -25,34 +29,37 @@ export function MessageInput({ projects }: { projects: { id: string; name: strin
 
     return (
         <div className="flex flex-col gap-3">
-            <select 
-                value={projectId} 
+            <select
+                value={projectId}
                 onChange={(e) => setProjectId(e.target.value)}
-                className="w-full sm:w-64 bg-[#0a0a0e] border border-white/10 rounded-lg p-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-indigo-500/50"
+                className="w-full sm:w-64 input-premium !py-2 !text-sm"
             >
-                {projects.map(p => (
-                    <option key={p.id} value={p.id}>{p.name}</option>
+                {projects.map((p) => (
+                    <option key={p.id} value={p.id}>
+                        {p.name}
+                    </option>
                 ))}
             </select>
-            
+
             <div className="relative flex items-center">
-                <textarea 
+                <textarea
                     value={content}
                     onChange={(e) => setContent(e.target.value)}
                     onKeyDown={(e) => {
-                        if (e.key === 'Enter' && !e.shiftKey) {
+                        if (e.key === "Enter" && !e.shiftKey) {
                             e.preventDefault();
                             handleSend();
                         }
                     }}
-                    placeholder="Type your message here... (Press Enter to send)" 
-                    className="w-full bg-[#0a0a0e] border border-white/10 rounded-xl py-3 pl-4 pr-14 text-sm text-foreground focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/50 resize-none h-[50px]"
+                    placeholder="Type your message here... (Press Enter to send)"
+                    className="w-full bg-white border border-[#e5e1eb] rounded-2xl py-3 pl-4 pr-14 text-sm text-[#171622] focus:outline-none focus:border-[#4857f5] focus:ring-2 focus:ring-[#4857f5]/15 resize-none h-[50px]"
                     rows={1}
                 />
-                <button 
+                <button
                     onClick={handleSend}
                     disabled={isSending || !content.trim()}
-                    className="absolute right-2 p-2 bg-indigo-500 hover:bg-indigo-600 disabled:opacity-50 disabled:hover:bg-indigo-500 text-white rounded-lg transition-colors"
+                    className="absolute right-2 p-2 bg-[#4857f5] hover:bg-[#3b4ae8] disabled:opacity-50 text-white rounded-xl transition-colors"
+                    aria-label="Send message"
                 >
                     <Send className="w-4 h-4" />
                 </button>

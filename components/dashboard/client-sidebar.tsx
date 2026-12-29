@@ -12,7 +12,7 @@ import {
     History,
     LifeBuoy,
     MessageSquare,
-    Settings
+    Settings,
 } from "lucide-react";
 
 const clientNavItems = [
@@ -31,27 +31,24 @@ export function ClientSidebar() {
     const { isLoaded, isSignedIn, user } = useUser();
 
     return (
-        <aside className="h-full w-full bg-[#0a0a0e] border-r border-white/[0.05] flex flex-col">
+        <aside className="h-full w-full bg-white border-r border-[#e8e2dc] flex flex-col">
             {/* Logo Area */}
-            <div className="h-16 flex items-center px-6 border-b border-white/[0.05]">
-                <Link href="/" className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-md bg-foreground flex items-center justify-center font-display font-bold text-background text-sm">
-                        F
-                    </div>
-                    <div className="flex flex-col">
-                        <span className="font-display font-semibold text-sm text-foreground tracking-tight leading-none mb-1">
-                            FixHub
-                        </span>
-                        <span className="text-[9px] uppercase tracking-widest text-muted-foreground/60 leading-none">
-                            Client Portal
-                        </span>
-                    </div>
+            <div className="h-16 flex items-center px-6 border-b border-[#e8e2dc]">
+                <Link href="/" className="flex items-center gap-2.5">
+                    <span className="font-display font-bold text-[22px] tracking-[-0.07em] text-[#171622] leading-none">
+                        FixHub<b className="text-[#4857f5]">.</b>
+                    </span>
+                    <span className="text-[10px] font-bold uppercase tracking-[0.12em] px-2 py-0.5 rounded-full bg-[#eeebff] text-[#4857f5]">
+                        Portal
+                    </span>
                 </Link>
             </div>
 
             {/* Main Navigation */}
             <nav className="flex-1 overflow-y-auto py-6 px-4 space-y-1">
-                <div className="px-2 mb-2 text-xs font-medium text-muted-foreground/50 tracking-wider uppercase">Menu</div>
+                <div className="px-3 mb-2 text-[11px] font-bold text-[#706e7a] tracking-[0.12em] uppercase">
+                    Menu
+                </div>
                 {clientNavItems.map((item) => {
                     const isActive =
                         pathname === item.href ||
@@ -63,13 +60,20 @@ export function ClientSidebar() {
                             key={item.href}
                             href={item.href}
                             className={cn(
-                                "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all duration-200 group",
+                                "flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 group",
                                 isActive
-                                    ? "bg-indigo-500/10 text-indigo-300 font-medium border border-indigo-500/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
-                                    : "text-muted-foreground hover:text-foreground hover:bg-white/[0.04]"
+                                    ? "bg-[#eeebff] text-[#4857f5] font-semibold"
+                                    : "text-[#706e7a] hover:text-[#171622] hover:bg-[#fbf8f3]"
                             )}
                         >
-                            <Icon className={cn("w-[18px] h-[18px] transition-colors", isActive ? "text-indigo-400" : "text-muted-foreground/70 group-hover:text-foreground")} />
+                            <Icon
+                                className={cn(
+                                    "w-[18px] h-[18px] transition-colors",
+                                    isActive
+                                        ? "text-[#4857f5]"
+                                        : "text-[#706e7a] group-hover:text-[#171622]"
+                                )}
+                            />
                             {item.label}
                         </Link>
                     );
@@ -77,28 +81,32 @@ export function ClientSidebar() {
             </nav>
 
             {/* Bottom User Area */}
-            <div className="p-4 border-t border-white/[0.05] bg-white/[0.01]">
+            <div className="p-4 border-t border-[#e8e2dc] bg-[#fbf8f3]/70">
                 {isLoaded && isSignedIn ? (
                     <div className="flex items-center gap-3 px-2 py-1">
                         <UserButton
                             afterSignOutUrl="/"
                             appearance={{
                                 elements: {
-                                    avatarBox: "w-8 h-8 border border-white/10",
-                                }
+                                    avatarBox: "w-8 h-8 border border-[#e8e2dc]",
+                                },
                             }}
                         />
                         <div className="flex-1 min-w-0">
-                            <p className="text-sm font-medium text-foreground truncate tracking-tight">{user.fullName || "Client"}</p>
-                            <p className="text-[11px] text-muted-foreground truncate">{user.primaryEmailAddress?.emailAddress}</p>
+                            <p className="text-sm font-semibold text-[#171622] truncate tracking-tight">
+                                {user.fullName || "Client"}
+                            </p>
+                            <p className="text-[11px] text-[#706e7a] truncate">
+                                {user.primaryEmailAddress?.emailAddress}
+                            </p>
                         </div>
                     </div>
                 ) : (
-                    <div className="flex items-center gap-3 px-2 py-1 opacity-50">
-                        <div className="w-8 h-8 rounded-full bg-white/10 animate-pulse" />
+                    <div className="flex items-center gap-3 px-2 py-1 opacity-60">
+                        <div className="w-8 h-8 rounded-full bg-[#e8e2dc] animate-pulse" />
                         <div className="flex-1 space-y-2">
-                            <div className="h-3 w-16 bg-white/10 rounded" />
-                            <div className="h-2 w-24 bg-white/10 rounded" />
+                            <div className="h-3 w-16 bg-[#e8e2dc] rounded" />
+                            <div className="h-2 w-24 bg-[#e8e2dc] rounded" />
                         </div>
                     </div>
                 )}
