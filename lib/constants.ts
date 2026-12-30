@@ -2,10 +2,13 @@
 // All business content is CMS-driven; these are structural constants only.
 
 export const SITE_CONFIG = {
-    name: "FixHub Technology",
+    name: "FixHubTech",
+    legalName: "FIXHUBTECH LIMITED",
+    cacNumber: "10096708",
+    countryOfIncorporation: "Federal Republic of Nigeria",
     tagline: "Premium Digital Solutions for Serious Businesses",
     description:
-        "Build a stronger online presence with premium websites, business platforms, and modern digital solutions.",
+        "FixHubTech (operated by FIXHUBTECH LIMITED) builds premium websites, booking experiences, and business systems.",
     url: process.env.NEXT_PUBLIC_APP_URL || "https://fixhubtech.com",
     whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "",
 } as const;

@@ -10,7 +10,7 @@ import { eq, and } from "drizzle-orm";
 export const metadata: Metadata = {
     title: "About",
     description:
-        "Learn about FixHub Technology — a premium digital solutions company helping serious businesses build stronger online presence.",
+        "About FixHubTech, the trading name of FIXHUBTECH LIMITED (CAC Registration Number: 10096708), incorporated in the Federal Republic of Nigeria.",
 };
 
 export default async function AboutPage() {
@@ -76,7 +76,7 @@ export default async function AboutPage() {
 
                 {/* Mission & Approach */}
                 <SectionReveal>
-                    <div className="bg-white border border-[#e8e2dc] rounded-[28px] p-8 sm:p-12 mb-14">
+                    <div className="bg-white border border-[#e8e2dc] rounded-[28px] p-8 sm:p-12 mb-10">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                             <div>
                                 <div className="eyebrow mb-2">Why we exist</div>
@@ -93,6 +93,56 @@ export default async function AboutPage() {
                                 <p className="text-[#706e7a] leading-relaxed">{approach.body}</p>
                             </div>
                         </div>
+                    </div>
+                </SectionReveal>
+
+                {/* Company Identity & Registration */}
+                <SectionReveal>
+                    <div className="bg-[#1c1a2a] text-white rounded-[28px] p-8 sm:p-12 mb-14">
+                        <div className="eyebrow !text-[#ffdf69] mb-2">
+                            Corporate Identity
+                        </div>
+                        <h2 className="font-display text-2xl sm:text-3xl font-bold text-white mb-3">
+                            FIXHUBTECH LIMITED
+                        </h2>
+                        <p className="text-[#c4c1d0] max-w-2xl mb-8 leading-relaxed text-[15px]">
+                            FixHubTech (FixHub Technology) is the public brand and trading name of{" "}
+                            <strong className="text-white">FIXHUBTECH LIMITED</strong>, which owns and operates{" "}
+                            <a
+                                href="https://fixhubtech.com"
+                                className="text-[#ffdf69] font-semibold underline"
+                            >
+                                https://fixhubtech.com
+                            </a>
+                            .
+                        </p>
+
+                        <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div className="p-4 rounded-2xl bg-white/[0.05] border border-white/15">
+                                <dt className="text-[11px] uppercase tracking-[0.12em] text-[#c4c1d0] font-bold mb-1">
+                                    Legal Business Name
+                                </dt>
+                                <dd className="text-sm font-bold text-white">
+                                    FIXHUBTECH LIMITED
+                                </dd>
+                            </div>
+                            <div className="p-4 rounded-2xl bg-white/[0.05] border border-white/15">
+                                <dt className="text-[11px] uppercase tracking-[0.12em] text-[#c4c1d0] font-bold mb-1">
+                                    CAC Registration Number
+                                </dt>
+                                <dd className="text-sm font-bold text-[#ffdf69]">
+                                    10096708
+                                </dd>
+                            </div>
+                            <div className="p-4 rounded-2xl bg-white/[0.05] border border-white/15">
+                                <dt className="text-[11px] uppercase tracking-[0.12em] text-[#c4c1d0] font-bold mb-1">
+                                    Country of Incorporation
+                                </dt>
+                                <dd className="text-sm font-bold text-white">
+                                    Federal Republic of Nigeria
+                                </dd>
+                            </div>
+                        </dl>
                     </div>
                 </SectionReveal>
 

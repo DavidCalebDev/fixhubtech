@@ -19,9 +19,7 @@ export default function PrivacyPage() {
 
                     <div className="bg-white border border-[#e8e2dc] rounded-[26px] p-8 sm:p-10 space-y-6 text-[#171622] leading-relaxed">
                         <p className="text-[#706e7a]">
-                            At FixHub Technology, we take your privacy seriously. This Privacy
-                            Policy explains how we collect, use, disclose, and safeguard your
-                            information when you visit our website or use our services.
+                            At FixHubTech (operated by <strong className="text-[#171622]">FIXHUBTECH LIMITED</strong>, CAC Registration Number: 10096708, incorporated in the Federal Republic of Nigeria), we take your privacy seriously. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit https://fixhubtech.com or use our services.
                         </p>
 
                         <div>

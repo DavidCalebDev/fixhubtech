@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { SectionReveal } from "@/components/shared/motion";
-import { Mail, MessageCircle, Clock } from "lucide-react";
+import { Mail, MessageCircle, Clock, Building2 } from "lucide-react";
 import { ContactForm } from "@/components/marketing/contact-form";
 import { db } from "@/db";
 import { siteSettings } from "@/db/schema";
+
+export const metadata: Metadata = {
+    title: "Contact",
+    description:
+        "Contact FIXHUBTECH LIMITED (FixHubTech), CAC Registration Number 10096708, incorporated in the Federal Republic of Nigeria.",
+};
 
 export default async function ContactPage() {
     let settingsMap: Record<string, string> = {};
@@ -89,6 +96,38 @@ export default async function ContactPage() {
                                             </p>
                                         </div>
                                     </div>
+                                </div>
+                            </div>
+
+                            <div className="bg-white border border-[#e1dcf2] rounded-[26px] p-7">
+                                <div className="flex items-start gap-3 mb-3">
+                                    <span className="w-10 h-10 rounded-xl bg-[#e9e5ff] flex items-center justify-center flex-shrink-0">
+                                        <Building2 className="w-4 h-4 text-[#4857f5]" />
+                                    </span>
+                                    <div>
+                                        <p className="text-xs font-bold uppercase tracking-wider text-[#4857f5]">
+                                            Operating Entity
+                                        </p>
+                                        <h3 className="font-display text-lg font-bold text-[#171622]">
+                                            FIXHUBTECH LIMITED
+                                        </h3>
+                                    </div>
+                                </div>
+                                <p className="text-sm text-[#706e7a] leading-relaxed mb-3">
+                                    https://fixhubtech.com (FixHubTech) is owned and operated by{" "}
+                                    <strong className="text-[#171622]">FIXHUBTECH LIMITED</strong>.
+                                </p>
+                                <div className="text-xs text-[#706e7a] space-y-1 pt-3 border-t border-[#e8e2dc]">
+                                    <p>
+                                        CAC Registration Number:{" "}
+                                        <strong className="text-[#171622]">10096708</strong>
+                                    </p>
+                                    <p>
+                                        Incorporated in the{" "}
+                                        <strong className="text-[#171622]">
+                                            Federal Republic of Nigeria
+                                        </strong>
+                                    </p>
                                 </div>
                             </div>
 

@@ -19,8 +19,7 @@ export default function TermsPage() {
 
                     <div className="bg-white border border-[#e8e2dc] rounded-[26px] p-8 sm:p-10 space-y-6 text-[#171622] leading-relaxed">
                         <p className="text-[#706e7a]">
-                            Welcome to FixHub Technology! By accessing or using our website and
-                            services, you agree to be bound by these Terms of Service.
+                            Welcome to FixHubTech! By accessing or using https://fixhubtech.com and services provided by <strong className="text-[#171622]">FIXHUBTECH LIMITED</strong> (CAC Registration Number: 10096708, incorporated in the Federal Republic of Nigeria), you agree to be bound by these Terms of Service.
                         </p>
 
                         <div>

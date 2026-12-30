@@ -69,6 +69,18 @@ export async function Footer() {
                             first impressions into real enquiries, bookings and sales.
                         </p>
 
+                        <div className="mb-5 p-3.5 rounded-2xl bg-white/[0.05] border border-white/10 text-xs leading-relaxed space-y-1">
+                            <p className="font-bold text-white tracking-wide">
+                                FIXHUBTECH LIMITED
+                            </p>
+                            <p className="text-[#c8c6d2]">
+                                CAC Registration Number: <span className="text-white font-semibold">10096708</span>
+                            </p>
+                            <p className="text-[#c8c6d2]/85">
+                                Incorporated in the Federal Republic of Nigeria
+                            </p>
+                        </div>
+
                         <div className="space-y-2 mb-6 text-sm">
                             <a
                                 href={`mailto:${contactEmail}`}
@@ -182,7 +194,7 @@ export async function Footer() {
 
                 <div className="border-t border-white/10 pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px]">
                     <p className="text-[#c8c6d2]/80">
-                        © {new Date().getFullYear()} FixHub Technology. Built with intention.
+                        © {new Date().getFullYear()} FIXHUBTECH LIMITED (trading as FixHubTech) · CAC Reg. No. 10096708 · Incorporated in Nigeria.
                     </p>
                     <div className="flex flex-wrap items-center gap-5">
                         {FOOTER_LEGAL.map((link) => (

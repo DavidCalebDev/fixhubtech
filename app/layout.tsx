@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { DM_Sans, Space_Grotesk } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { MemojiSpriteDefs } from "@/components/shared/memoji";
+import { SITE_CONFIG } from "@/lib/constants";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -19,13 +20,19 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
+    metadataBase: new URL("https://fixhubtech.com"),
+    alternates: {
+        canonical: "./",
+    },
     title: {
-        default: "FixHub Technology — Digital experiences with personality",
-        template: "%s | FixHub Technology",
+        default: "FixHubTech — Digital experiences with personality",
+        template: "%s | FixHubTech",
     },
     description:
-        "FixHub Technology designs premium websites, booking experiences and custom business systems that turn first impressions into real enquiries, bookings and sales.",
+        "FixHubTech (operated by FIXHUBTECH LIMITED) designs premium websites, booking experiences and custom business systems that turn first impressions into real enquiries, bookings and sales.",
     keywords: [
+        "FixHubTech",
+        "FIXHUBTECH LIMITED",
         "web design",
         "website development",
         "business website",
@@ -34,28 +41,45 @@ export const metadata: Metadata = {
         "web redesign",
         "landing page",
         "client portal",
-        "FixHub Technology",
     ],
-    authors: [{ name: "FixHub Technology" }],
-    creator: "FixHub Technology",
+    authors: [{ name: SITE_CONFIG.legalName, url: "https://fixhubtech.com" }],
+    creator: SITE_CONFIG.legalName,
+    publisher: SITE_CONFIG.legalName,
     openGraph: {
         type: "website",
         locale: "en_US",
         url: "https://fixhubtech.com",
-        siteName: "FixHub Technology",
-        title: "FixHub Technology — Websites & Business Systems",
+        siteName: "FixHubTech",
+        title: "FixHubTech — Websites & Business Systems",
         description:
-            "Websites, booking experiences and custom business systems that help businesses grow.",
+            "Websites, booking experiences and custom business systems by FIXHUBTECH LIMITED.",
     },
     twitter: {
         card: "summary_large_image",
-        title: "FixHub Technology — Websites & Business Systems",
+        title: "FixHubTech — Websites & Business Systems",
         description:
-            "Websites, booking experiences and custom business systems that help businesses grow.",
+            "Websites, booking experiences and custom business systems by FIXHUBTECH LIMITED.",
     },
     robots: {
         index: true,
         follow: true,
+    },
+};
+
+const organizationJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "FixHubTech",
+    legalName: "FIXHUBTECH LIMITED",
+    url: "https://fixhubtech.com",
+    foundingLocation: {
+        "@type": "Country",
+        name: "Federal Republic of Nigeria",
+    },
+    identifier: {
+        "@type": "PropertyValue",
+        propertyID: "CAC Registration Number",
+        value: "10096708",
     },
 };
 
@@ -84,6 +108,12 @@ export default function RootLayout({
                 suppressHydrationWarning
             >
                 <body className="min-h-screen bg-[#fbf8f3] text-[#171622] font-sans antialiased">
+                    <script
+                        type="application/ld+json"
+                        dangerouslySetInnerHTML={{
+                            __html: JSON.stringify(organizationJsonLd),
+                        }}
+                    />
                     <MemojiSpriteDefs />
                     {children}
                 </body>
