@@ -1,4 +1,5 @@
 "use server";
+import { requireAdmin } from "@/lib/require-admin";
 
 import { db } from "@/db";
 import { leads, clients } from "@/db/schema";
@@ -6,6 +7,7 @@ import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 
 export async function updateLeadStatus(id: string, status: string) {
+    await requireAdmin();
     try {
         await db.update(leads)
             .set({ status, updatedAt: new Date() })
@@ -21,6 +23,7 @@ export async function updateLeadStatus(id: string, status: string) {
 }
 
 export async function deleteLead(id: string) {
+    await requireAdmin();
     try {
         await db.delete(leads).where(eq(leads.id, id));
         revalidatePath("/admin/leads");
@@ -32,6 +35,7 @@ export async function deleteLead(id: string) {
 }
 
 export async function createLead(formData: FormData) {
+    await requireAdmin();
     try {
         const name = formData.get("name") as string;
         const email = formData.get("email") as string;
@@ -61,6 +65,7 @@ export async function createLead(formData: FormData) {
 }
 
 export async function convertLeadToClient(leadId: string) {
+    await requireAdmin();
     try {
         const [lead] = await db.select().from(leads).where(eq(leads.id, leadId));
         if (!lead) return { success: false, error: "Lead not found" };

@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/require-admin";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createTestimonial } from "../actions";
@@ -7,6 +8,7 @@ import { MessageSquareQuote, ArrowLeft, CheckCircle2 } from "lucide-react";
 export default function NewTestimonialPage() {
     async function handleSubmit(formData: FormData) {
         "use server";
+        await requireAdmin();
         const result = await createTestimonial(formData);
         if (result.success) {
             redirect("/admin/testimonials");

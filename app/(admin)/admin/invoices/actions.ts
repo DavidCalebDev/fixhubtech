@@ -1,4 +1,5 @@
 "use server";
+import { requireAdmin } from "@/lib/require-admin";
 
 import { db } from "@/db";
 import { invoices, invoiceItems } from "@/db/schema";
@@ -6,6 +7,7 @@ import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 
 export async function createInvoice(formData: FormData) {
+    await requireAdmin();
     try {
         const invoiceNumber = formData.get("invoiceNumber") as string;
         const clientId = formData.get("clientId") as string;
@@ -37,6 +39,7 @@ export async function createInvoice(formData: FormData) {
 }
 
 export async function updateInvoiceStatus(id: string, status: string) {
+    await requireAdmin();
     try {
         await db.update(invoices)
             .set({ status, updatedAt: new Date() })
@@ -52,6 +55,7 @@ export async function updateInvoiceStatus(id: string, status: string) {
 }
 
 export async function addInvoiceItem(formData: FormData) {
+    await requireAdmin();
     try {
         const invoiceId = formData.get("invoiceId") as string;
         const description = formData.get("description") as string;

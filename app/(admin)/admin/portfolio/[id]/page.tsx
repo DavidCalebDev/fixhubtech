@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/require-admin";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { updatePortfolioItem } from "../actions";
@@ -24,6 +25,7 @@ export default async function EditPortfolioPage({ params }: { params: { id: stri
 
     async function handleSubmit(formData: FormData) {
         "use server";
+        await requireAdmin();
         const result = await updatePortfolioItem(params.id, formData);
         if (result.success) {
             redirect("/admin/portfolio");

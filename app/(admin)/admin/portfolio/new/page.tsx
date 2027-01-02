@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/require-admin";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createPortfolioItem } from "../actions";
@@ -8,6 +9,7 @@ import { ImageUpload } from "@/components/admin/image-upload";
 export default function NewPortfolioPage() {
     async function handleSubmit(formData: FormData) {
         "use server";
+        await requireAdmin();
         const result = await createPortfolioItem(formData);
         if (result.success) {
             redirect("/admin/portfolio");

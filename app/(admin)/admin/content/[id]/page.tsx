@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/require-admin";
 import Link from "next/link";
 import { db } from "@/db";
 import { contentSections } from "@/db/schema";
@@ -28,6 +29,7 @@ export default async function EditContentPage({ params }: { params: { id: string
 
     async function handleSubmit(formData: FormData) {
         "use server";
+        await requireAdmin();
         const result = await updateContentSection(sectionId, formData);
         if (result.success) {
             redirect("/admin/content");

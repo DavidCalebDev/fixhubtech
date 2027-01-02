@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/require-admin";
 import { db } from "@/db";
 import { users, profiles } from "@/db/schema";
 import { updateUserRole, deleteUser, toggleUserStatus } from "./actions";
@@ -203,6 +204,7 @@ export default async function UsersPage({ searchParams }: { searchParams: { q?: 
                                         <form
                                             action={async () => {
                                                 "use server";
+                                                await requireAdmin();
                                                 await updateUserRole(
                                                     user.id,
                                                     user.role === "admin" ? "client" : "admin"
@@ -224,6 +226,7 @@ export default async function UsersPage({ searchParams }: { searchParams: { q?: 
                                         <form
                                             action={async () => {
                                                 "use server";
+                                                await requireAdmin();
                                                 await toggleUserStatus(user.id, !user.isActive);
                                             }}
                                         >
@@ -247,6 +250,7 @@ export default async function UsersPage({ searchParams }: { searchParams: { q?: 
                                         <form
                                             action={async () => {
                                                 "use server";
+                                                await requireAdmin();
                                                 await deleteUser(user.id);
                                             }}
                                         >

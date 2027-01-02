@@ -1,4 +1,5 @@
 "use server";
+import { requireAdmin } from "@/lib/require-admin";
 
 import { db } from "@/db";
 import { files } from "@/db/schema";
@@ -6,6 +7,7 @@ import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 
 export async function deleteFile(id: string) {
+    await requireAdmin();
     try {
         await db.delete(files).where(eq(files.id, id));
         revalidatePath("/admin/files");

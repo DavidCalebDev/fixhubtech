@@ -1,4 +1,5 @@
 "use server";
+import { requireAdmin } from "@/lib/require-admin";
 
 import { db } from "@/db";
 import { projects, projectMilestones, projectMessages, projectRevisions } from "@/db/schema";
@@ -6,6 +7,7 @@ import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 
 export async function updateProjectStatus(id: string, status: string) {
+    await requireAdmin();
     try {
         await db.update(projects)
             .set({ status, updatedAt: new Date() })
@@ -21,6 +23,7 @@ export async function updateProjectStatus(id: string, status: string) {
 }
 
 export async function createProject(formData: FormData) {
+    await requireAdmin();
     try {
         const name = formData.get("name") as string;
         const clientId = formData.get("clientId") as string;
@@ -49,6 +52,7 @@ export async function createProject(formData: FormData) {
 }
 
 export async function createProjectMilestone(formData: FormData) {
+    await requireAdmin();
     try {
         const projectId = formData.get("projectId") as string;
         const title = formData.get("title") as string;
@@ -74,6 +78,7 @@ export async function createProjectMilestone(formData: FormData) {
 }
 
 export async function updateMilestoneStatus(id: string, projectId: string, status: string) {
+    await requireAdmin();
     try {
         await db.update(projectMilestones)
             .set({ 
@@ -91,6 +96,7 @@ export async function updateMilestoneStatus(id: string, projectId: string, statu
 }
 
 export async function addProjectMessage(projectId: string, content: string, senderId?: string) {
+    await requireAdmin();
     try {
         if (!projectId || !content) return { success: false, error: "Project and Content are required." };
 
@@ -109,6 +115,7 @@ export async function addProjectMessage(projectId: string, content: string, send
 }
 
 export async function createProjectRevision(formData: FormData) {
+    await requireAdmin();
     try {
         const projectId = formData.get("projectId") as string;
         const clientId = formData.get("clientId") as string;
@@ -134,6 +141,7 @@ export async function createProjectRevision(formData: FormData) {
 }
 
 export async function updateRevisionStatus(id: string, projectId: string, status: string) {
+    await requireAdmin();
     try {
         await db.update(projectRevisions)
             .set({ 

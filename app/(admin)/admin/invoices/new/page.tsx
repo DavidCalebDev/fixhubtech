@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/require-admin";
 import Link from "next/link";
 import { db } from "@/db";
 import { clients, projects } from "@/db/schema";
@@ -31,6 +32,7 @@ export default async function NewInvoicePage() {
 
     async function handleSubmit(formData: FormData) {
         "use server";
+        await requireAdmin();
         const result = await createInvoice(formData);
         if (result.success) {
             redirect("/admin/invoices");

@@ -1,4 +1,5 @@
 "use server";
+import { requireAdmin } from "@/lib/require-admin";
 
 import { db } from "@/db";
 import { supportTickets, supportMessages } from "@/db/schema";
@@ -6,6 +7,7 @@ import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 
 export async function updateTicketStatus(id: string, status: string) {
+    await requireAdmin();
     try {
         await db.update(supportTickets)
             .set({ status, updatedAt: new Date() })
@@ -21,6 +23,7 @@ export async function updateTicketStatus(id: string, status: string) {
 }
 
 export async function addTicketMessage(ticketId: string, content: string, senderId?: string) {
+    await requireAdmin();
     try {
         if (!ticketId || !content) return { success: false, error: "Ticket and Content are required." };
 

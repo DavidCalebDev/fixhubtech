@@ -1,10 +1,12 @@
 "use server";
+import { requireAdmin } from "@/lib/require-admin";
 
 import { db } from "@/db";
 import { testimonials } from "@/db/schema";
 import { revalidatePath } from "next/cache";
 
 export async function createTestimonial(formData: FormData) {
+    await requireAdmin();
     try {
         const clientName = formData.get("clientName") as string;
         const clientCompany = formData.get("clientCompany") as string;

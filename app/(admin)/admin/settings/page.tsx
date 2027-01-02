@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/require-admin";
 import { db } from "@/db";
 import { siteSettings } from "@/db/schema";
 import { FadeIn, SectionReveal } from "@/components/shared/motion";
@@ -24,6 +25,7 @@ export default async function SettingsPage() {
 
     async function handleSubmit(formData: FormData) {
         "use server";
+        await requireAdmin();
         await updateSettings(formData);
     }
 

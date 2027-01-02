@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/require-admin";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createPackage } from "../actions";
@@ -7,6 +8,7 @@ import { Package, ArrowLeft, CheckCircle2 } from "lucide-react";
 export default function NewPackagePage() {
     async function handleSubmit(formData: FormData) {
         "use server";
+        await requireAdmin();
         const result = await createPackage(formData);
         if (result.success) {
             redirect("/admin/packages");

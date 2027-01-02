@@ -1,4 +1,5 @@
 "use server";
+import { requireAdmin } from "@/lib/require-admin";
 
 import { db } from "@/db";
 import { contentSections } from "@/db/schema";
@@ -6,6 +7,7 @@ import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 
 export async function updateContentSection(id: string, formData: FormData) {
+    await requireAdmin();
     try {
         const title = formData.get("title") as string;
         const subtitle = formData.get("subtitle") as string;

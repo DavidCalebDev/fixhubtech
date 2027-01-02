@@ -1,4 +1,5 @@
 "use server";
+import { requireAdmin } from "@/lib/require-admin";
 
 import { db } from "@/db";
 import { users } from "@/db/schema";
@@ -6,6 +7,7 @@ import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 
 export async function updateUserRole(id: string, role: string) {
+    await requireAdmin();
     try {
         await db.update(users)
             .set({ role, updatedAt: new Date() })
@@ -20,6 +22,7 @@ export async function updateUserRole(id: string, role: string) {
 }
 
 export async function toggleUserStatus(id: string, isActive: boolean) {
+    await requireAdmin();
     try {
         await db.update(users)
             .set({ isActive, updatedAt: new Date() })
@@ -34,6 +37,7 @@ export async function toggleUserStatus(id: string, isActive: boolean) {
 }
 
 export async function deleteUser(id: string) {
+    await requireAdmin();
     try {
         await db.delete(users).where(eq(users.id, id));
         revalidatePath("/admin/users");
