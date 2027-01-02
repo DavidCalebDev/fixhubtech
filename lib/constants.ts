@@ -14,10 +14,10 @@ export const SITE_CONFIG = {
 } as const;
 
 export const NAV_LINKS = [
-    { label: "Home", href: "/" },
     { label: "Services", href: "/services" },
+    { label: "Products", href: "/products" },
+    { label: "Articles", href: "/articles" },
     { label: "Portfolio", href: "/portfolio" },
-    { label: "Industries", href: "/industries" },
     { label: "Pricing", href: "/pricing" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
