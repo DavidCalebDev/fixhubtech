@@ -47,7 +47,7 @@ export async function Footer() {
     const waDigits = contactWhatsapp.replace(/[^\d]/g, "") || "2349060990946";
 
     return (
-        <footer className="bg-[#171622] text-[#c8c6d2] border-t border-white/10">
+        <footer className="bg-[#0b0c10] text-[#c8c6d2] border-t border-white/10">
             <div className="section-container pt-16 pb-10">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 mb-14">
                     <div>
@@ -65,8 +65,7 @@ export async function Footer() {
                             </strong>
                         </Link>
                         <p className="text-sm text-[#c8c6d2]/85 leading-relaxed mb-5 max-w-xs">
-                            Websites, booking experiences and custom business systems that turn
-                            first impressions into real enquiries, bookings and sales.
+                            Software, business systems and our own products.
                         </p>
 
                         <div className="mb-5 p-3.5 rounded-2xl bg-white/[0.05] border border-white/10 text-xs leading-relaxed space-y-1">
@@ -106,7 +105,7 @@ export async function Footer() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label="Twitter"
-                                className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-[#c8c6d2] hover:text-white hover:bg-[#4857f5] transition-colors"
+                                className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-[#c8c6d2] hover:text-white hover:bg-[#1546ff] transition-colors"
                             >
                                 <Twitter className="w-4 h-4" />
                             </a>
@@ -115,7 +114,7 @@ export async function Footer() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label="LinkedIn"
-                                className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-[#c8c6d2] hover:text-white hover:bg-[#4857f5] transition-colors"
+                                className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-[#c8c6d2] hover:text-white hover:bg-[#1546ff] transition-colors"
                             >
                                 <Linkedin className="w-4 h-4" />
                             </a>
@@ -124,7 +123,7 @@ export async function Footer() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label="Instagram"
-                                className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-[#c8c6d2] hover:text-white hover:bg-[#4857f5] transition-colors"
+                                className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-[#c8c6d2] hover:text-white hover:bg-[#1546ff] transition-colors"
                             >
                                 <Instagram className="w-4 h-4" />
                             </a>
@@ -177,7 +176,7 @@ export async function Footer() {
                         <div className="flex flex-col gap-2.5">
                             <Link
                                 href="/quote"
-                                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#4857f5] hover:bg-[#3b4ae8] text-white font-bold text-sm transition-colors"
+                                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#1546ff] hover:bg-[#3b4ae8] text-white font-bold text-sm transition-colors"
                             >
                                 <span>Request a Quote</span>
                                 <span>↗</span>

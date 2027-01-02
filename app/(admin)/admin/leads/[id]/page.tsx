@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/require-admin";
 import { db } from "@/db";
 import { leads } from "@/db/schema";
 import { eq } from "drizzle-orm";
@@ -48,6 +49,7 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
                             <form
                                 action={async (formData: FormData) => {
                                     "use server";
+                                    await requireAdmin();
                                     const status = formData.get("status") as string;
                                     if (status) {
                                         await updateLeadStatus(lead.id, status);
@@ -77,6 +79,7 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
                                 <form
                                     action={async () => {
                                         "use server";
+                                        await requireAdmin();
                                         await convertLeadToClient(lead.id);
                                     }}
                                 >

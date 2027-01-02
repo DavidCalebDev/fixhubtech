@@ -1,4 +1,5 @@
 "use server";
+import { requireAdmin } from "@/lib/require-admin";
 
 import { db } from "@/db";
 import { siteSettings } from "@/db/schema";
@@ -6,6 +7,7 @@ import { revalidatePath } from "next/cache";
 import { eq } from "drizzle-orm";
 
 export async function updateSettings(formData: FormData) {
+    await requireAdmin();
     try {
         const email = formData.get("email") as string;
         const twitter = formData.get("twitter") as string;

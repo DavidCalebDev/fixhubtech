@@ -493,3 +493,43 @@ export const invoicesRelations = relations(invoices, ({ one, many }) => ({
     items: many(invoiceItems),
     payments: many(payments),
 }));
+
+// =====================================================
+// CMS: pages built from blocks, articles, owned products
+// =====================================================
+
+export const sitePages = pgTable("site_pages", {
+    id: uuid("id").defaultRandom().primaryKey(),
+    slug: varchar("slug", { length: 160 }).unique().notNull(),
+    title: varchar("title", { length: 255 }).notNull(),
+    draft: jsonb("draft").$type<unknown[]>().default([]).notNull(),
+    published: jsonb("published").$type<unknown[]>(),
+    updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const articles = pgTable("articles", {
+    id: uuid("id").defaultRandom().primaryKey(),
+    slug: varchar("slug", { length: 200 }).unique().notNull(),
+    title: varchar("title", { length: 255 }).notNull(),
+    excerpt: text("excerpt"),
+    coverUrl: text("cover_url"),
+    body: text("body").default("").notNull(),
+    author: varchar("author", { length: 160 }),
+    status: varchar("status", { length: 20 }).default("draft").notNull(),
+    publishedAt: timestamp("published_at"),
+    updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const products = pgTable("products", {
+    id: uuid("id").defaultRandom().primaryKey(),
+    slug: varchar("slug", { length: 160 }).unique().notNull(),
+    name: varchar("name", { length: 160 }).notNull(),
+    tagline: text("tagline"),
+    imageUrl: text("image_url"),
+    url: text("url"),
+    category: varchar("category", { length: 100 }),
+    stage: varchar("stage", { length: 40 }).default("In development").notNull(),
+    isPublished: boolean("is_published").default(false).notNull(),
+    sortOrder: integer("sort_order").default(0).notNull(),
+    updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});

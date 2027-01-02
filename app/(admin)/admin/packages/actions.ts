@@ -1,10 +1,12 @@
 "use server";
+import { requireAdmin } from "@/lib/require-admin";
 
 import { db } from "@/db";
 import { packages } from "@/db/schema";
 import { revalidatePath } from "next/cache";
 
 export async function createPackage(formData: FormData) {
+    await requireAdmin();
     try {
         const name = formData.get("name") as string;
         const price = formData.get("price") as string;

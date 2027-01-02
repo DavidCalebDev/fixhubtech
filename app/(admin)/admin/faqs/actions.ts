@@ -1,10 +1,12 @@
 "use server";
+import { requireAdmin } from "@/lib/require-admin";
 
 import { db } from "@/db";
 import { faqs } from "@/db/schema";
 import { revalidatePath } from "next/cache";
 
 export async function createFaq(formData: FormData) {
+    await requireAdmin();
     try {
         const question = formData.get("question") as string;
         const answer = formData.get("answer") as string;

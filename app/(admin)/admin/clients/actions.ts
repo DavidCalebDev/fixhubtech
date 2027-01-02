@@ -1,10 +1,12 @@
 "use server";
+import { requireAdmin } from "@/lib/require-admin";
 
 import { db } from "@/db";
 import { clients } from "@/db/schema";
 import { revalidatePath } from "next/cache";
 
 export async function createClient(formData: FormData) {
+    await requireAdmin();
     try {
         const companyName = formData.get("companyName") as string;
         const contactName = formData.get("contactName") as string;

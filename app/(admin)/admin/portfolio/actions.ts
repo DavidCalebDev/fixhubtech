@@ -1,10 +1,12 @@
 "use server";
+import { requireAdmin } from "@/lib/require-admin";
 
 import { db } from "@/db";
 import { portfolioItems } from "@/db/schema";
 import { revalidatePath } from "next/cache";
 
 export async function createPortfolioItem(formData: FormData) {
+    await requireAdmin();
     try {
         const title = formData.get("title") as string;
         const slug = formData.get("slug") as string || title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -36,6 +38,7 @@ export async function createPortfolioItem(formData: FormData) {
 }
 
 export async function updatePortfolioItem(id: string, formData: FormData) {
+    await requireAdmin();
     try {
         const title = formData.get("title") as string;
         const slug = formData.get("slug") as string || title.toLowerCase().replace(/[^a-z0-9]+/g, '-');

@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/require-admin";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createFaq } from "../actions";
@@ -7,6 +8,7 @@ import { HelpCircle, ArrowLeft, CheckCircle2 } from "lucide-react";
 export default function NewFaqPage() {
     async function handleSubmit(formData: FormData) {
         "use server";
+        await requireAdmin();
         const result = await createFaq(formData);
         if (result.success) {
             redirect("/admin/faqs");

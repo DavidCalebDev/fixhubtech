@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/require-admin";
 import Link from "next/link";
 import { db } from "@/db";
 import { clients } from "@/db/schema";
@@ -23,6 +24,7 @@ export default async function NewProjectPage() {
 
     async function handleSubmit(formData: FormData) {
         "use server";
+        await requireAdmin();
         const result = await createProject(formData);
         if (result.success) {
             redirect("/admin/projects");

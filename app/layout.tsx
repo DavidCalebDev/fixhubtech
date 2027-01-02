@@ -50,13 +50,13 @@ export const metadata: Metadata = {
         locale: "en_US",
         url: "https://fixhubtech.com",
         siteName: "FixHubTech",
-        title: "FixHubTech — Websites & Business Systems",
+        title: "FixHubTech — Software, Systems & Products",
         description:
             "Websites, booking experiences and custom business systems by FIXHUBTECH LIMITED.",
     },
     twitter: {
         card: "summary_large_image",
-        title: "FixHubTech — Websites & Business Systems",
+        title: "FixHubTech — Software, Systems & Products",
         description:
             "Websites, booking experiences and custom business systems by FIXHUBTECH LIMITED.",
     },

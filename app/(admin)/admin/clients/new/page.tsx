@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/require-admin";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "../actions";
@@ -7,6 +8,7 @@ import { Users, ArrowLeft, CheckCircle2 } from "lucide-react";
 export default function NewClientPage() {
     async function handleSubmit(formData: FormData) {
         "use server";
+        await requireAdmin();
         const result = await createClient(formData);
         if (result.success) {
             redirect("/admin/clients");
